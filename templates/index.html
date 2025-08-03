@@ -1,0 +1,1117 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <meta charset="utf-8">
+  <title>{{ site_title }} - Live & Highlights</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+   
+  body {
+  background-color: #f0f3f8;
+  font-family: 'Poppins', sans-serif;
+  padding-top: 50px;
+  margin: 0;
+}
+#profileMenu {
+  z-index: 3000; /* Higher than carousel images */
+  background-color: #fff;
+}
+
+
+  
+/* General compact modal size */
+.modal-dialog {
+  max-width: 350px !important;  /* Make all modals smaller */
+  margin: auto;
+}
+
+/* Form controls */
+.modal-content .form-control {
+  padding: 6px 10px;
+  font-size: 14px;
+  height: 36px;
+}
+
+/* Labels */
+.modal-content .form-label {
+  font-size: 13px;
+}
+
+/* Reduce button size */
+.modal-content .btn {
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+/* Reduce spacing between form elements */
+.modal-content .mb-3 {
+  margin-bottom: 10px;
+}
+
+
+    .container-box {
+      padding-left: 150px;
+      padding-right: 150px;
+    }
+
+    @media (max-width: 768px) {
+      .container-box {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+    }
+
+    .carousel-inner img {
+      height: 350px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+   
+
+    .section {
+      margin: 40px 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      transition: transform 0.2s ease-in-out;
+    }
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card {
+  border: 1px solid #222; /* dark border */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.7); /* dark shadow */
+  background-color: #111; /* optional: dark card background */
+  color: #eee; /* light text */
+}
+
+
+    iframe, video {
+      width: 100%;
+      height: 220px;
+      border-radius: 8px;
+    }
+
+    .no-data {
+      text-align: center;
+      color: #888;
+      font-style: italic;
+    }
+
+    /* Sidebar Container */
+    #sideMenu {
+      position: fixed;
+      top: 0;
+      left: -360px;
+      width: 360px;
+      height: 100vh;
+      background-color: #f3f7fd;
+      z-index: 1050;
+      transition: left 0.3s ease;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+      overflow-y: auto;
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+    }
+
+    #sideMenu.open {
+      left: 0;
+    }
+
+    #sideMenu .header {
+      background-color: #00394f;
+      color: #fff;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #sideMenu .header img {
+      height: 40px;
+    }
+
+    #sideMenu .header .btn {
+      margin-left: 10px;
+    }
+
+    #sideMenu .close-btn {
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Main Icon Grid */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      padding: 1rem;
+    }
+
+    .icon-grid a {
+      background-color: white;
+      border-radius: 10px;
+      padding: 15px 10px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .icon-grid a:hover {
+      background-color: #eaf6f6;
+    }
+
+    .menu-footer {
+      background-color: white;
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 0 1rem 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .menu-footer a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #00394f;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .menu-footer a:last-child {
+      border-bottom: none;
+    }
+
+    .menu-footer img {
+      height: 18px;
+    }
+
+    .login-modal-custom {
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .login-modal-custom .form-control {
+      border-radius: 8px;
+    }
+
+    .login-modal-custom .modal-header {
+      border-bottom: none;
+    }
+
+    .login-modal-custom .modal-footer {
+      border-top: none;
+    }
+
+    .login-modal-custom .btn-link {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .login-modal-custom .btn-link:hover {
+      text-decoration: underline;
+    }
+
+    /* News Ticker */
+    .news-ticker {
+      background-color: #ffc107;
+      color: #000;
+      font-weight: 600;
+      padding: 8px 15px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    footer::after {
+  content: '';
+  display: block;
+  height: 10px; /* adjust if needed */
+  background-color: #00394f;
+}
+.highlight-text {
+  font-size: 18px;        /* Make text larger */
+  font-weight: bold;      /* Make text bold */
+  color: #333;            /* Darker color for better visibility */
+}
+
+.highlight-text a {
+  font-weight: bold;
+  text-decoration: underline;
+}
+.profile-menu {
+  position: fixed;
+  top: 0;
+  right: -400px;  /* Hidden by default */
+  width: 350px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -2px 0 10px rgba(0,0,0,0.3);
+  transition: right 0.3s ease;
+  z-index: 2000;
+}
+.profile-menu.open {
+  right: 0;
+}
+.profile-header {
+  background: #026394;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.close-profile {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);  /* Dark transparent background */
+  backdrop-filter: blur(5px);    /* Blur effect */
+  z-index: 1000;                 /* Below side/profile menus */
+  display: none;                 /* Hidden by default */
+}
+div:hover iframe,
+div:hover video {
+  box-shadow: 0 0 15px #00e0ff;
+  transform: scale(1.02);
+  transition: all 0.3s ease-in-out;
+}
+
+
+
+
+
+#sideMenu, #profileMenu {
+  z-index: 1100;  /* Must be above overlay */
+}
+
+
+
+  </style>
+</head>
+<body>
+
+<div id="overlay" style="display: none; position: fixed; top: 0; left: 0; 
+width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1040;"></div>
+
+<!-- Signup Modal -->
+<div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form method="post" action="/signup" class="modal-content login-modal-custom">
+      <div class="modal-header" style="background-color: #026394; color: white;">
+        <h5 class="modal-title" id="signupModalLabel">Sign Up<br>  <p style="font-size:14px; color:#ffffff; margin-bottom:10px;">Create an account with 1X11</p></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="name" class="form-label">Full Name</label>
+          <input type="text" name="name" class="form-control form-control-lg" id="name" placeholder="Enter Full Name" required>
+        </div>
+        <div class="mb-3">
+  <label for="mobile" class="form-label">Mobile Number</label>
+  <div class="input-group">
+    <select name="country_code" class="form-select" style="max-width: 100px;" required>
+      <option value="91" selected>🇮🇳 +91</option>
+      <option value="1">🇺🇸 +1</option>
+      <option value="44">🇬🇧 +44</option>
+      <option value="971">🇦🇪 +971</option>
+      <!-- Add more as needed -->
+    </select>
+    <input type="tel" name="mobile" class="form-control form-control-lg" id="mobile" placeholder="Enter Mobile Number" required>
+  </div>
+</div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" name="password" class="form-control form-control-lg" id="password" placeholder="Enter Password" required>
+        </div>
+        <div class="mb-3">
+          <label for="confirm_password" class="form-label">Confirm Password</label>
+          <input type="password" name="confirm_password" class="form-control form-control-lg" id="confirm_password" placeholder="Confirm Password" required>
+        </div>
+        <div class="text-center mt-2">
+          <span>Already have an account?</span><br>
+          <button type="button" class="btn btn-link px-0" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#loginOtpModal">Login</button>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button type="submit" class="btn" style="background-color: #026394; color: white; width: 100%;">Sign Up</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- OTP Modal -->
+<div class="modal fade" id="otpModal" tabindex="-1" aria-labelledby="otpModalLabel" aria-hidden="true"> 
+  <div class="modal-dialog">
+    <form id="otpForm" class="modal-content login-modal-custom">
+      <div class="modal-header" style="background-color: #026394; color: white;">
+        <h5 class="modal-title">Verify OTP</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" name="mobile" id="otpMobile">
+        <div class="mb-3">
+          <label for="otpInput" class="form-label">Enter OTP</label>
+          <input type="text" name="otp" id="otpInput" class="form-control form-control-lg" placeholder="Enter OTP" required>
+        </div>
+        <div class="alert alert-danger d-none" id="otpError"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn w-100" style="background-color: #026394; color: white;">Verify</button>
+      </div>
+    </form>
+  </div>
+</div>
+      <div class="alert alert-success d-none text-center" id="profileUpdateMsg" 
+     style="margin: 10px 15px; padding: 8px; font-size: 14px;">
+  Profile updated successfully!
+</div>
+
+<!-- Login Modal -->
+<div class="modal fade" id="loginOtpModal" tabindex="-1" aria-labelledby="loginOtpModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form method="post" action="/user_login" class="modal-content login-modal-custom">
+      <div class="modal-header text-white" style="background-color:#026394;">
+        <h5 class="modal-title" id="loginOtpModalLabel">Welcome!<p style="font-size:14px; color:#ffffff; margin-bottom:10px;">Log in to 1X11</p></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="login-username" class="form-label">Mobile Number</label>
+          <input type="text" name="username" class="form-control form-control-lg" id="login-username" placeholder="Enter Your Mobile Number" required>
+        </div>
+        <div class="mb-3">
+          <label for="login-password" class="form-label">Password</label>
+          <input type="password" name="password" class="form-control form-control-lg" id="login-password" placeholder="Enter Password" required>
+        </div>
+
+        
+        <div class="d-flex justify-content-between mt-2">
+          <a href="#" class="btn btn-link px-0" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">Forgot Password?</a>
+          
+        </div>
+        <div class="text-center mt-3">
+          <span>Don't have an account?</span>
+          <button type="button" class="btn btn-link px-0" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#signupModal">Sign Up</button>
+        </div>
+      </div> 
+
+      <div class="modal-footer justify-content-center">
+        <button type="submit" class="btn w-100" style="background-color:#026394; color:white;">Login</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form id="forgotPasswordForm" class="modal-content login-modal-custom">
+      <div class="modal-header" style="background-color:#026394; color:white;">
+        <h5 class="modal-title" id="forgotPasswordModalLabel">Forgot Password</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="forgot-username" class="form-label">Enter Your Mobile Number</label>
+            <label for="mobile" class="form-label">Mobile Number</label>
+  <div class="input-group">
+    <select name="country_code" class="form-select" style="max-width: 100px;" required>
+      <option value="91" selected>🇮🇳 +91</option>
+      <option value="1">🇺🇸 +1</option>
+      <option value="44">🇬🇧 +44</option>
+      <option value="971">🇦🇪 +971</option>
+      <!-- Add more as needed -->
+    </select>
+          <input type="text" name="mobile" id="forgot-username" class="form-control form-control-lg" placeholder="Enter Mobile Number" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn w-100" style="background-color:#026394; color:white;">Send OTP</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- Reset Password Modal -->
+<div class="modal fade" id="resetPasswordModal" tabindex="-1" aria-labelledby="resetPasswordModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form id="resetPasswordForm" class="modal-content login-modal-custom">
+      <div class="modal-header" style="background-color:#026394; color:white;">
+        <h5 class="modal-title" id="resetPasswordModalLabel">Reset Password</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="otp" class="form-label">Enter OTP</label>
+          <input type="text" name="otp" id="otp" class="form-control form-control-lg" placeholder="Enter OTP" required>
+        </div>
+        <div class="mb-3">
+          <label for="new-password" class="form-label">New Password</label>
+          <input type="password" name="new_password" id="new-password" class="form-control form-control-lg" placeholder="Enter New Password" required>
+        </div>
+        <div class="mb-3">
+          <label for="confirm-new-password" class="form-label">Confirm New Password</label>
+          <input type="password" name="confirm_new_password" id="confirm-new-password" class="form-control form-control-lg" placeholder="Confirm New Password" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn w-100" style="background-color:#026394; color:white;">Reset Password</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+    </form>
+  </div>
+</div>
+
+
+<!-- Sidebar -->
+<!-- Sidebar -->
+<div id="sideMenu">
+  <div class="header">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+    <div>
+      <button class="btn btn-outline-light btn-sm me-2" data-bs-toggle="modal" data-bs-target="#signupModal">Sign Up</button>
+      <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#loginOtpModal">Login</button>
+    </div>
+    <button class="close-btn" onclick="toggleMenu()">×</button>
+  </div>
+
+  <div class="icon-grid">
+    <a href="/"><i class="fas fa-home fa-lg d-block mb-2"></i>Home</a>
+    <a href="/racecalendar"><i class="fas fa-calendar-alt fa-lg d-block mb-2"></i>Race Calendar</a>
+    <a href="/page/how-to-watch"><i class="fas fa-chalkboard-teacher fa-lg d-block mb-2"></i>How to Watch</a>
+    <a href="/page/contact-us"><i class="fas fa-envelope fa-lg d-block mb-2"></i>Contact Us</a>
+  </div>
+
+  <!-- New Footer Links -->
+  <div class="menu-footer">
+    <a href="/page/about-us">
+  <span><i class="fas fa-building icon-img"></i> About Us</span>
+  <i class="fas fa-chevron-right arrow"></i>
+</a>
+
+    <a href="/page/terms">
+      <span><i class="fas fa-file-alt icon-img"></i> Terms & Conditions</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+    <a href="/page/privacy">
+      <span><i class="fas fa-shield-alt icon-img"></i> Privacy Policy</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+     <a href="/page/contact-us">
+      <span><i class="fas fa-phone-alt icon-img"></i> Contact Us</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+  </div>
+</div>
+<!-- END Sidebar -->
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top" style="background: linear-gradient(to right, #00394f,#00394f);">
+  <div class="container-box w-100 d-flex justify-content-between align-items-center">
+    <div class="me-3">
+      <span onclick="toggleMenu()" style="cursor:pointer;">
+        <i class="fas fa-bars text-white"></i>
+      </span>
+    </div>
+    <a class="navbar-brand text-white fw-bold" href="/">{{ site_title }}</a>
+    <div class="ms-auto d-flex align-items-center">
+{% if session.get('user_name') %}
+{% if username %}
+<a href="#" class="text-white me-3 text-decoration-none" onclick="toggleProfileMenu()"> 
+    👤 {{ username }}
+</a>
+{% else %}
+<a href="/login" class="text-white me-3 text-decoration-none">
+    user
+</a>
+{% endif %}
+
+  <a href="/user_logout" class="btn btn-outline-light btn-sm me-2">Logout</a>
+{% else %}
+  <button class="btn btn-outline-light btn-sm me-2" data-bs-toggle="modal" data-bs-target="#signupModal">Sign Up</button>
+  <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#loginOtpModal">Login</button>
+{% endif %}
+
+
+    </div>
+  </div>
+</nav>
+
+<!-- User Profile Side Menu -->
+<div id="profileMenu" class="profile-menu">
+  <div class="profile-header">
+    <h5>Your Profile</h5>
+    <button class="close-profile" onclick="toggleProfileMenu()">×</button>
+  </div>
+  <div class="alert alert-success d-none text-center" id="profileUpdateMsg"
+       style="margin: 10px 15px; padding: 8px; font-size: 14px;">
+    Profile updated successfully!
+  </div>
+  <form id="userProfileForm" class="p-3">
+    <div class="mb-3">
+      <label class="form-label">Mobile Number</label>
+      <input type="text" class="form-control" value="{{ session.get('user_mobile') }}" readonly>
+    </div>
+    <div class="mb-3">
+      <label for="profile-username" class="form-label">Username</label>
+      <input type="text" name="username" id="profile-username" class="form-control"
+             value="{{ session.get('user_name') }}" required>
+    </div>
+    <div class="mb-3">
+      <label for="old-password" class="form-label">Old Password</label>
+      <input type="password" name="old_password" id="old-password" class="form-control"
+             placeholder="Enter old password">
+    </div>
+    <div class="mb-3">
+      <label for="profile-password" class="form-label">New Password </label>
+      <input type="password" name="password" id="profile-password" class="form-control"
+             placeholder="Enter new password">
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Update Profile</button>
+  </form>
+</div>
+
+
+<!-- Show Carousel before login --> 
+{% if not session.get('user_name') %}
+  <div class="carousel-bg py-4" style="background: linear-gradient(to right, #00394f, #00394f);">
+    <div class="container-box">
+      <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <!-- Slide 1 -->
+          <div class="carousel-item active">
+            <div class="row">
+              <div class="col-6">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.UHM5BFuIEXqhzuJC2ELaNQHaEO" class="d-block w-100" alt="Photo 1">
+              </div>
+              <div class="col-6">
+                <img src="https://th.bing.com/th/id/OIP.XNUdgBHsMOVYlbxhYOjtXgHaE7" class="d-block w-100" alt="Photo 2">
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-item">
+            <div class="row">
+              <div class="col-6">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.XWv8i1AOILfqY7ZYcZj23gHaEK" class="d-block w-100" alt="Photo 3">
+              </div>
+              <div class="col-6">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.Rh-Kz13Rw30zhsIVBTTzYQHaE8" class="d-block w-100" alt="Photo 4">
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel-item">
+            <div class="row">
+              <div class="col-6">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.Wc4GlY4W2fb3I2EKOMhsqAHaE7" class="d-block w-100" alt="Photo 5">
+              </div>
+              <div class="col-6">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.4lP-uZl8iZGFdtR1M7sb-QHaEK" class="d-block w-100" alt="Photo 6">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+{% else %}
+<!-- Show only 1 live stream after login --> 
+{% if streams %}
+  <div class="py-4" style="background: linear-gradient(to right, #00394f, #00394f);">
+    <div class="container">
+      <div class="text-white fw-bold text-center mb-3" style="font-size: 1.25rem;">
+        {{ streams[0].title }}
+      </div>
+      {% if streams[0].type == 'youtube' %}
+        <div class="d-flex justify-content-center">
+          <iframe 
+            src="{{ streams[0].link }}" 
+            allowfullscreen 
+            style="width: 100%; max-width: 720px; height: 360px; border: none;">
+          </iframe>
+        </div>
+      {% else %}
+        <video id="mainLiveStream" controls class="w-100" style="max-height:300px;">
+          <source src="{{ streams[0].link }}" type="application/x-mpegURL">
+          Your browser does not support the video tag.
+        </video>
+        <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+        <script>
+
+          document.addEventListener("DOMContentLoaded", function () {
+            const video = document.getElementById("mainLiveStream");
+            const videoSrc = "{{ streams[0].link }}";
+            if (Hls.isSupported()) {
+              const hls = new Hls();
+              hls.loadSource(videoSrc);
+              hls.attachMedia(video);
+            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+              video.src = videoSrc;
+            }
+          });
+        </script>
+      {% endif %}
+    </div>
+  </div>
+{% else %}
+  <p class="text-center my-4 text-muted">No live stream available.</p>
+{% endif %}
+{% endif %}  
+
+<!-- News Ticker -->
+<div class="news-ticker">
+    <marquee><span ></span>NOTIFICATION{{ news_ticker }}</marquee>
+</div>
+<style>
+.carousel-inner .carousel-item img {
+  height: 300px;         /* Adjust height as needed */
+  object-fit: cover;     /* Crop image without distortion */
+  border-radius: 10px;   /* Optional rounded corners */
+}
+</style>
+
+<!-- Live Streams --> 
+<div class="section container-box my-4">
+  <h2 class="mb-4"><i class="fas fa-tv me-2"></i> Live Streams</h2>
+
+  {% if session.get('user_name') %}
+    {% if streams %}
+      <div class="row g-4">
+        {% for stream in streams %}
+          <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100 border-0 rounded-4 overflow-hidden position-relative" 
+                 style="transition: box-shadow 0.3s ease;">
+              <div class="card-header text-white text-center fw-bold fs-5" 
+                   style="background: linear-gradient(45deg, #00394f, #026394);">
+                {{ stream.title }}
+              </div>
+              <div class="card-body p-0">
+                {% if stream.type == 'youtube' %}
+                  <div class="ratio ratio-16x9">
+                    <iframe src="{{ stream.link }}" allowfullscreen style="border:none;"></iframe>
+                  </div>
+                {% else %}
+                  <video id="video-{{ loop.index }}" controls class="w-100" style="max-height:260px;">
+                    <source src="{{ stream.link }}" type="application/x-mpegURL">
+                    Your browser does not support the video tag.
+                  </video>
+                  <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                      const video = document.getElementById("video-{{ loop.index }}");
+                      const videoSrc = "{{ stream.link }}";
+                      if (Hls.isSupported()) {
+                        const hls = new Hls();
+                        hls.loadSource(videoSrc);
+                        hls.attachMedia(video);
+                      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                        video.src = videoSrc;
+                      }
+                    });
+                  </script>
+                {% endif %}
+              </div>
+              <div class="card-footer text-muted text-end small fst-italic bg-light">
+                {{ stream.country or "Unknown" }}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="no-data text-center fst-italic text-muted mt-4">No live streams currently available.</p>
+    {% endif %}
+  {% else %}
+    <p class="no-data highlight-text text-center mt-4">
+      🔐 Please 
+      <a href="#" data-bs-toggle="modal" data-bs-target="#loginOtpModal">login</a> or 
+      <a href="#" data-bs-toggle="modal" data-bs-target="#signupModal">sign up</a> 
+      to watch live streams.
+    </p>
+  {% endif %}
+</div>
+
+<style>
+  .card:hover {
+    box-shadow: 0 0 20px rgba(2, 99, 148, 0.8);
+  }
+</style>
+
+
+<!-- Highlights -->
+<div class="section container-box">
+  <h2><i class="fas fa-film"></i> Match Highlights</h2>
+  {% if highlights %}
+    <div class="grid">
+      {% for h in highlights %}
+        <div class="card">
+          <h4>{{ h.title }}</h4>
+          <video controls>
+            <source src="{{ url_for('static', filename='uploads/' + h.filename) }}" type="video/mp4">
+          </video>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="no-data">No highlights uploaded yet.</p>
+  {% endif %}
+</div>
+
+<!-- Footer -->
+<footer style="background-color: #00394f; color: white; padding: 20px 0; text-align: center; margin-top: 40px;">
+  <p>{{ footer_content }}</p>
+  <div>
+    <a href="/page/about-us" style="color: #ddd; text-decoration: none; margin: 0 10px;">About Us</a> |
+    <a href="/page/terms" style="color: #ddd; text-decoration: none; margin: 0 10px;">Terms & Conditions</a> |
+    <a href="/page/privacy" style="color: #ddd; text-decoration: none; margin: 0 10px;">Privacy Policy</a> |
+    <a href="/page/contact-us" style="color: #ddd; text-decoration: none; margin: 0 10px;">Contact us</a>
+  </div>
+</footer>
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function toggleMenu() {
+    document.getElementById('sideMenu').classList.toggle('open');
+  }
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // ✅ Ensure OTP modal is hidden on page load
+
+  const otpModalElement = document.getElementById('otpModal');
+if (otpModalElement) {
+  otpModalElement.classList.remove('show'); // Just in case
+  otpModalElement.style.display = 'none'; // Hide immediately
+  document.body.classList.remove('modal-open'); // Prevent body scroll lock
+  document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+}
+
+
+  // --- SIGNUP ---
+  const signupForm = document.querySelector('#signupModal form');
+  if (signupForm) {
+    signupForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const formData = new FormData(signupForm);
+
+      const mobile = formData.get('mobile');
+      const password = formData.get('password');
+      const confirmPassword = formData.get('confirm_password');
+
+      if (!mobile || mobile.length < 5) {
+        alert("Please enter a valid mobile number.");
+        return;
+      }
+      if (password !== confirmPassword) {
+        alert("Passwords do not match.");
+        return;
+      }
+
+      fetch('/signup', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+  if (data.status === 'otp_required') {
+  document.getElementById('otpMobile').value = data.mobile || mobile;
+
+  // Hide signup modal
+  const signupModalEl = document.getElementById('signupModal');
+  const signupModal = bootstrap.Modal.getOrCreateInstance(signupModalEl);
+document.activeElement.blur(); // Remove focus from any element (especially buttons)
+
+signupModal.hide();
+
+setTimeout(() => {
+  // Forcefully remove any lingering modal backdrop
+  document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+
+  // Show OTP modal cleanly
+  const otpModalEl = document.getElementById('otpModal');
+  const otpModal = bootstrap.Modal.getOrCreateInstance(otpModalEl);
+  otpModal.show();
+}, 300);
+
+
+  }
+
+      });
+    });
+  }
+
+
+
+
+
+  // --- VERIFY SIGNUP OTP ---
+  const otpForm = document.getElementById('otpForm');
+  if (otpForm) {
+    otpForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const formData = new FormData(otpForm);
+
+      fetch('/verify_signup_otp', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === 'success') {
+          alert('✅ Signup complete! You can now log in.');
+          const modalEl = document.getElementById('otpModal');
+          const otpModal = bootstrap.Modal.getInstance(modalEl);
+          if (otpModal) otpModal.hide();
+          location.reload();
+        } else {
+          document.getElementById('otpError').textContent = data.message;
+          document.getElementById('otpError').classList.remove('d-none');
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        alert('Error verifying OTP.');
+      });
+    });
+  }
+
+});
+</script>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const loginForm = document.querySelector('#loginOtpModal form');
+
+    if (loginForm) {
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(loginForm);
+
+        fetch('/user_login', {
+          method: 'POST',
+          body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'success') {
+            window.location.href = "/";
+          } else {
+            alert(data.message || "Login failed");
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          alert("Something went wrong.");
+        });
+      });
+    }
+  });
+</script>
+<script>
+document.querySelector('#forgotPasswordForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const formData = new FormData(this);
+
+  fetch('/forgot_password', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.status === 'otp_sent') {
+      // Close forgot password modal
+      const forgotModal = document.getElementById('forgotPasswordModal');
+      const forgotModalInstance = bootstrap.Modal.getOrCreateInstance(forgotModal);
+      forgotModalInstance.hide();
+
+      // Clear inputs in forgot password modal
+      if (forgotModal) {
+        const inputs = forgotModal.querySelectorAll('input');
+        inputs.forEach(input => input.value = '');
+      }
+
+      alert('OTP sent to your mobile. Please enter it to reset your password.');
+
+      // Show reset password modal (if you have one)
+      const resetModal = new bootstrap.Modal(document.getElementById('resetPasswordModal'));
+      resetModal.show();
+
+    } else {
+      alert(data.message || 'Error sending OTP');
+    }
+  })
+  .catch(err => console.error('Fetch error:', err));
+});
+  function toggleMenu() {
+    document.getElementById('sideMenu').classList.toggle('open');
+  }
+function toggleProfileMenu() {
+  const profileMenu = document.getElementById('profileMenu');
+  const overlay = document.getElementById('overlay');
+
+  // Toggle profile menu
+  profileMenu.classList.toggle('open');
+
+  // Show or hide overlay
+  if (profileMenu.classList.contains('open')) {
+    overlay.style.display = 'block';
+  } else {
+    overlay.style.display = 'none';
+  }
+}
+// Close profile menu when overlay is clicked
+document.addEventListener('DOMContentLoaded', function () {
+  const overlay = document.getElementById('overlay');
+  const userProfileForm = document.getElementById('userProfileForm');
+  const profileUpdateMsg = document.getElementById('profileUpdateMsg');
+
+  // Close profile menu on overlay click
+  if (overlay) {
+    overlay.addEventListener('click', function () {
+      document.getElementById('profileMenu').classList.remove('open');
+      overlay.style.display = 'none';
+    });
+  }
+
+  // Profile update form submission
+  if (userProfileForm) {
+    userProfileForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const formData = new FormData(userProfileForm);
+
+      fetch('/update_profile', {
+        method: 'POST',
+        body: formData
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.status === 'success') {
+            // Show success message
+            profileUpdateMsg.textContent = data.message || 'Profile updated successfully!';
+            profileUpdateMsg.classList.remove('d-none');
+
+            // Hide after 5 seconds and close profile menu
+            setTimeout(() => {
+              profileUpdateMsg.classList.add('d-none');
+              document.getElementById('profileMenu').classList.remove('open');
+              overlay.style.display = 'none';
+              location.reload();
+            }, 2000);
+          } else {
+            alert(data.message || 'Profile update failed.');
+          }
+        })
+        .catch(err => {
+          console.error(err);
+          alert('Error updating profile.');
+        });
+    });
+  }
+});
+function toggleMenu() {
+  const sideMenu = document.getElementById('sideMenu');
+  const overlay = document.getElementById('overlay');
+
+  sideMenu.classList.toggle('open');
+
+  if (sideMenu.classList.contains('open')) {
+    overlay.style.display = 'block';
+  } else {
+    overlay.style.display = 'none';
+  }
+}
+function toggleProfileMenu() {
+  const profileMenu = document.getElementById('profileMenu');
+  const overlay = document.getElementById('overlay');
+
+  profileMenu.classList.toggle('open');
+
+  if (profileMenu.classList.contains('open')) {
+    overlay.style.display = 'block';
+  } else {
+    overlay.style.display = 'none';
+  }
+}
+// Close menus when clicking overlay
+document.addEventListener('DOMContentLoaded', function () {
+  const overlay = document.getElementById('overlay');
+
+  overlay.addEventListener('click', function () {
+    document.getElementById('sideMenu').classList.remove('open');
+    document.getElementById('profileMenu').classList.remove('open');
+    overlay.style.display = 'none';
+  });
+});
+document.addEventListener('DOMContentLoaded', function () {
+  const mainContent = document.body; // or use a container like document.querySelector('#main-content')
+
+  // Apply blur when any modal opens
+  document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('show.bs.modal', function () {
+      mainContent.classList.add('blur-active');
+    });
+
+    modal.addEventListener('hidden.bs.modal', function () {
+      mainContent.classList.remove('blur-active');
+    });
+  });
+});
+</script>
+
+</body>
+</html>

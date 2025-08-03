@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <title>Admin Panel</title>
+  <style>
+    body {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to right,#00394f, #1880a9);
+  min-height: 100vh;
+}
+
+
+    .container {
+      max-width: 900px;
+      margin: 50px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      color: #00394f;
+      border-left: 5px solid #00394f;
+      padding-left: 12px;
+    }
+
+    form {
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 6px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: all 0.3s ease-in-out;
+      background: #f9f9f9;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: #00394f;
+      outline: none;
+      background-color: #fff;
+      box-shadow: 0 0 5px #00394f;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 6px;
+      transform: scale(1.2);
+    }
+
+    input[type="submit"] {
+      margin-top: 20px;
+      padding: 12px 24px;
+      background-color: #00394f;
+      color: white;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #1880a9;
+    }
+
+    .button-link {
+      display: inline-block;
+      margin: 10px 10px 20px 0;
+      background: #00394f;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .button-link:hover {
+      background: #1880a9;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f1f1f1;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    button {
+      background-color: crimson;
+      color: white;
+      padding: 6px 12px;
+      font-size: 0.9em;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: darkred;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+
+    <h2>Admin Panel</h2>
+      {% with messages = get_flashed_messages() %}
+      {% if messages %}
+      <div style="margin: 15px 0; padding: 12px; background-color: #d4edda; color: #00394f; border: 1px solid #c3e6cb; border-radius: 6px;">
+        {% for message in messages %}
+          {{ message }}
+        {% endfor %}
+      </div>
+        {% endif %}
+        {% endwith %}
+
+    
+      <form method="post">
+      <label>Site Title:</label><br>
+      <input type="text" name="site_title" value="{{ site_title }}" style="width: 300px;">
+      <input type="hidden" name="update_title" value="1">
+      <input type="submit" value="Update Title">
+    </form>
+    <hr>
+
+
+    <form method="post">
+      <label for="title">🎯 Stream Title:</label>
+      <input type="text" id="title" name="title" placeholder="Enter stream title" required>
+
+      <label for="link">🔗 Stream Link:</label>
+      <input type="text" id="link" name="link" placeholder="Paste stream link" required>
+
+      <label for="type">📺 Type:</label>
+      <select name="type" id="type">
+        <option value="youtube">YouTube</option>
+        <option value="m3u8">M3U8</option>
+      </select>
+       <label>
+        <input type="checkbox" name="visible" checked>  Show on Homepage
+      </label>
+
+      <input type="submit" value="➕ Add Stream">
+    </form>
+    
+<h3>📺 Existing Streams</h3>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Title</th>
+      <th>Preview</th>
+      <th>Type</th>
+      <th>Visible</th>
+      <th>Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for stream in streams %}
+    <tr>
+      <td>{{ stream.id }}</td>
+      <td>{{ stream.title }}</td>
+      <td><a href="{{ stream.link }}" target="_blank">🔗 View</a></td>
+      <td>{{ stream.type }}</td>
+      <td>{{ '✅' if stream.visible else '❌' }}</td>
+      <td>
+        <form method="post" action="{{ url_for('delete_stream', stream_id=stream.id) }}" onsubmit="return confirm('Delete this stream?');">
+          <button type="submit">🗑 Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+    </select>
+
+<h3>👤 User Management</h3>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Mobile</th>
+      <th>Blocked</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for user in users %}
+    <tr>
+      <td>{{ user.id }}</td>
+      <td>{{ user.name }}</td>
+      <td>{{ user.mobile }}</td>
+      <td>{{ 'Yes' if user.is_blocked else 'No' }}</td>
+      <td>
+        <form method="post" action="{{ url_for('toggle_user_block', user_id=user.id) }}">
+          {% if user.is_blocked %}
+            <input type="hidden" name="action" value="unblock">
+            <button style="background: green; color: white;">Unblock</button>
+          {% else %}
+            <input type="hidden" name="action" value="block">
+            <button style="background: crimson; color: white;">Block</button>
+          {% endif %}
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+    <h3> Website Settings</h3>
+
+
+    <a class="button-link" href="/upload_highlight">📂 Upload Highlights</a>
+    <a class="button-link" href="/logout">🚪 Logout</a>

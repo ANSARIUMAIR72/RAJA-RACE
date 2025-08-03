@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upload Highlights</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #f2fdfd, #ffffff);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+    }
+
+    h2 {
+      color: #00695c;
+      border-left: 5px solid #26a69a;
+      padding-left: 12px;
+      margin-bottom: 30px;
+    }
+
+    form {
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="file"] {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #f9f9f9;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="file"]:focus {
+      border-color: #26a69a;
+      background: #fff;
+      outline: none;
+      box-shadow: 0 0 6px rgba(38, 166, 154, 0.3);
+    }
+
+    input[type="submit"] {
+      margin-top: 20px;
+      padding: 12px 24px;
+      background-color: #26a69a;
+      color: white;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #1e8e7e;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    h3 {
+      margin-bottom: 15px;
+      color: #444;
+    }
+
+    .highlight-card {
+      border: 1px solid #e0e0e0;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      background: #fcfcfc;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.03);
+    }
+
+    .highlight-card strong {
+      font-size: 1.1em;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    video {
+      width: 100%;
+      max-height: 300px;
+      border-radius: 8px;
+    }
+
+    form.inline {
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .inline button {
+      background-color: crimson;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .inline button:hover {
+      background-color: darkred;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📤 Upload Highlights</h2>
+
+    <form method="post" enctype="multipart/form-data">
+      <label for="title">🎯 Highlight Title:</label>
+      <input type="text" name="title" id="title" required>
+
+      <label for="video">🎥 MP4 File:</label>
+      <input type="file" name="video" id="video" accept=".mp4" required>
+
+      <input type="submit" value="Upload">
+    </form>
+
+    <a class="back-link" href="/admin">⬅️ Back to Admin</a>
+
+    <h3>📁 Uploaded Highlights</h3>
+        <label style="border: #007bff;">🌍 Country:</label>
+        <select name="country" required>
+        <option value="India">India</option>
+        <option value="Australia">Australia</option>
+        <option value="Germany">Germany</option>
+        </select>
+
+
+    {% for h in highlights %}
+    <div class="highlight-card">
+      <strong>{{ h.title }}</strong>
+      <video controls>
+        <source src="{{ url_for('static', filename='uploads/' + h.filename) }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <form class="inline" method="post" action="{{ url_for('delete_highlight', highlight_id=h.id) }}" onsubmit="return confirm('Delete this highlight?');">
+        <button type="submit">🗑 Delete</button>
+      </form>
+    </div>
+    {% else %}
+      <p>No highlights uploaded yet.</p>
+    {% endfor %}
+  </div>
+</body>
+</html>

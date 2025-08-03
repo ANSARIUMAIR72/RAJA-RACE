@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ stream.title }}</title>
+  <link href="https://vjs.zencdn.net/7.20.3/video-js.css" rel="stylesheet" />
+</head>
+<body>
+  <h2>{{ stream.title }}</h2>
+
+  {% if stream.type == 'youtube' %}
+    <iframe width="100%" height="500" src="{{ stream.link }}" frameborder="0" allowfullscreen></iframe>
+  {% else %}
+    <video id="my-video" class="video-js vjs-default-skin" controls autoplay width="100%" height="500">
+      <source src="{{ stream.link }}" type="application/x-mpegURL">
+    </video>
+    <script src="https://vjs.zencdn.net/7.20.3/video.min.js"></script>
+  {% endif %}
+</body>
+</html>
